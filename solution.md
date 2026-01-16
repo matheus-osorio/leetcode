@@ -1,9 +1,13 @@
-[click here for question](https://example.com)
+[click here for question](https://leetcode.com/problems/merge-sorted-array)
 
 ## Description
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum
+To solve this, I used a similar technique to what would be used with merge sort. I travel the nums1 array in reverse, finding the biggest number possible. One of 2 things will happen: Numbers on nums1 are smaller, which, in this case, all numbers from nums2 will be added to nums1, while maintaining the numbers in nums1 in order, or the numbers from nums2 are smaller, which, in this case, the second for accounts for.
 
 ## Reasoning
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum
+The steps taken were:
+
+1. create the variables that will travel through nums1 and nums2 (numbers only) and a third varibale to travel nums1 full-size (size of nums1 + nums2).
+2. Travel it backwards, always putting the biggest number and receding the variable accordingly.
+3. If nums1 ends first, it means that it has the bigger numbers, and so an adittional step is needed to transfer numbers from nums2 to nums1. If not, than numbers in nums1 are already in place.
