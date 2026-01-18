@@ -2,12 +2,21 @@
 
 ## Description
 
-To solve this, I used a similar technique to what would be used with merge sort. I travel the nums1 array in reverse, finding the biggest number possible. One of 2 things will happen: Numbers on nums1 are smaller, which, in this case, all numbers from nums2 will be added to nums1, while maintaining the numbers in nums1 in order, or the numbers from nums2 are smaller, which, in this case, the second for accounts for.
+The problem needs to be in O(1) time and use constant space. Because each number appears twice, except for one, it makes for the perfect use-case of a XOR gate. Just XOR every number and whatever is left, is the number that hasn't been repeated.
 
 ## Reasoning
 
-The steps taken were:
+A XOR gate is an exclusive OR, meaning it allows for one of the inputs to be positive, but not both.
+| A | B | Result
+1 0 1
+1 1 0
+0 0 0
+0 1 1
 
-1. create the variables that will travel through nums1 and nums2 (numbers only) and a third varibale to travel nums1 full-size (size of nums1 + nums2).
-2. Travel it backwards, always putting the biggest number and receding the variable accordingly.
-3. If nums1 ends first, it means that it has the bigger numbers, and so an adittional step is needed to transfer numbers from nums2 to nums1. If not, than numbers in nums1 are already in place.
+Because of this characteristic, the numbers will delete themselves:
+XOR = 0000b -> add 0100b(4) -> XOR = 0100b(4) -> add 0100b(4) -> XOR = 0000b(0)
+
+Conveniently, even when different numbers reutilize the same bit, it still works as expected:
+XOR = 0000b(0) -> add 0010b(2) -> XOR = 0010b(2) -> add 0110b(6) -> XOR = 0100b(4) -> add 0010b(2) -> XOR = 0110b(6) -> add 0110b(6) -> XOR = 0000b(0)
+
+By adding every number to the XOR, they will necessarily nullify themselves when repeated, meaning the final number stored in the xor variable wasn't repeated and is thus the answer.
