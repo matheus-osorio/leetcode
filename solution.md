@@ -1,9 +1,12 @@
-[click here for question](https://example.com)
+[click here for question](https://leetcode.com/problems/rotate-list/)
 
 ## Description
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum
+This is a simple exercise to rotate a linked list.
 
 ## Reasoning
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum
+To successfully rotate a list, we need to find the last node and do a simple switch the previous node now points to 1, the current one point at the head and the head now points at current. There are 2 edge cases to consider:
+
+1. The list being null: This one is just an instant return
+2. The rotation being greater than the size of the list: We can solve this by counting the nodes and doing a remainder operation on the rotation (this also covers cases where the size of the list is 1).
